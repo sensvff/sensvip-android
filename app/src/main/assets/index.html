@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>SensVIP – gerador de sensibilidade por celular</title>
+<meta name="claude:search" content="SensVIP (acesso por chave): gerador de sensibilidade para Free Fire. A pessoa escolhe a marca e o modelo do celular, o estilo de jogo e se quer usar DPI e resolução, e o app calcula a sensi geral, ponto vermelho, miras e AWM. Visual escuro de jogo mobile. Também conhecido como calculadora de sensi ou gerador de sensibilidade.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#080414;--card:rgba(26,15,51,.85);--tx:#fff;--mu:#b9a8e8;--ac:#ff2d75;--ac2:#ffb800;--bd:#3a2468;--wa:#3a2e0a;--wat:#ffd566;--er:#3d1613;--ert:#ff9a90;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b0618;--card:#1a0f33;--tx:#fff;--mu:#b9a8e8;--bd:#3a2468;--wa:#3a2e0a;--wat:#ffd566;--er:#3d1613;--ert:#ff9a90}}
+:root[data-theme="dark"]{--bg:#0b0618;--card:#1a0f33;--tx:#fff;--mu:#b9a8e8;--bd:#3a2468;--wa:#3a2e0a;--wat:#ffd566;--er:#3d1613;--ert:#ff9a90}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:radial-gradient(circle at 15% -10%,rgba(255,45,117,.4),transparent 45%),radial-gradient(circle at 95% 0,rgba(0,194,255,.35),transparent 40%),var(--bg);background-attachment:fixed;color:var(--tx);font-family:"Barlow Condensed","Arial Narrow",system-ui,sans-serif;font-size:18px}
+main{max-width:520px;margin:0 auto;padding:20px 16px 40px}
+h1{font-size:52px;line-height:1;margin:0 0 4px;font-weight:800;letter-spacing:.5px}
+h1 span{background:linear-gradient(90deg,#ff2d75,#ffb800);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--mu);margin:0 0 20px;font-size:18px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:16px;margin-bottom:14px;box-shadow:0 6px 24px rgba(124,58,237,.18)}
+label{display:block;font-weight:700;font-size:18px;margin:12px 0 6px}
+label:first-child{margin-top:0}
+select,input.num{width:100%;padding:12px;font:inherit;font-size:18px;border-radius:8px;border:1px solid var(--bd);background:var(--bg);color:var(--tx)}
+.seg{display:flex;gap:6px}
+.seg button{flex:1;padding:11px 4px;font:inherit;font-weight:700;font-size:17px;border-radius:8px;border:1px solid var(--bd);background:var(--bg);color:var(--tx);cursor:pointer}
+.seg button.on{background:linear-gradient(135deg,#ff2d75,#7c3aed);border-color:transparent;color:#fff;box-shadow:0 4px 14px rgba(255,45,117,.45)}
+.chk{display:flex;align-items:center;gap:10px;padding:12px;border:1px solid var(--bd);border-radius:8px;margin-top:8px;cursor:pointer}
+.chk input{width:22px;height:22px;accent-color:var(--ac)}
+.chk.dis{opacity:.5}
+.notice{background:var(--wa);color:var(--wat);border-radius:8px;padding:12px 14px;margin-bottom:14px;font-size:17px;line-height:1.3}
+.err{background:var(--er);color:var(--ert);border-radius:8px;padding:12px 14px;margin-top:10px;font-size:17px;line-height:1.3}
+button.go{width:100%;padding:15px;font:inherit;font-weight:800;font-size:22px;letter-spacing:.5px;background:linear-gradient(135deg,#ff2d75,#ff8a00);color:#fff;border:0;border-radius:12px;cursor:pointer;margin-bottom:14px;box-shadow:0 8px 24px rgba(255,45,117,.5)}
+.row{margin:10px 0}
+.row .top{display:flex;justify-content:space-between;font-weight:700}
+.bar{height:10px;border-radius:6px;background:var(--bd);overflow:hidden;margin-top:4px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#00e5ff,#7c3aed,#ff2d75)}
+.how{color:var(--mu);font-size:17px;line-height:1.35}
+.how b{color:var(--tx)}
+h2{margin:0 0 6px;font-size:24px;color:var(--ac)}
+#galaxy{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+@keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.12)}100%{transform:scale(1)}}
+@keyframes glow{0%{box-shadow:0 0 0 0 rgba(255,45,117,.8)}100%{box-shadow:0 0 0 18px rgba(255,45,117,0)}}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes beat{0%,100%{transform:scale(1)}50%{transform:scale(1.03)}}
+@keyframes grow{from{width:0}}
+.seg button.on{animation:pop .35s,glow .6s}
+.chk:has(input:checked){border-color:var(--ac);box-shadow:0 0 14px rgba(255,45,117,.55)}
+#out,#dicas{animation:rise .5s ease-out}
+button.go#gerar{animation:beat 2.4s infinite}
+.bar i{animation:grow .9s ease-out}
+.spark{position:fixed;width:8px;height:8px;border-radius:50%;pointer-events:none;z-index:50}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+.hide{display:none}
+#nav{position:fixed;left:16px;right:16px;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:70;display:none;background:rgba(20,10,45,.5);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.14);border-radius:22px;padding:5px;box-shadow:0 8px 28px rgba(0,0,0,.45)}
+#nav.on{display:flex;gap:6px}
+#nav button{flex:1;background:none;border:0;color:var(--mu);font:inherit;font-weight:700;font-size:12px;padding:5px 2px;border-radius:17px;cursor:pointer}
+#nav button b{display:block;font-size:17px;font-weight:400}
+#nav button.on{color:#fff;background:linear-gradient(135deg,#ff2d75,#7c3aed)}
+main{padding-bottom:84px}
+#lang{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));left:10px;z-index:90;background:rgba(20,10,45,.5);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.14);color:#fff;border-radius:14px;padding:4px 10px;font:700 13px system-ui,sans-serif;cursor:pointer}
+#app,#lock{zoom:.84}
+html,body{background-color:#080414}
+.seg button,.pb,select,input.num{border-radius:12px}
+.tab.hide{display:none}
+.pb{padding:9px 10px;font:inherit;font-weight:700;font-size:13px;border-radius:12px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.06);color:var(--tx);cursor:pointer;text-align:left;min-width:0;overflow-wrap:anywhere;line-height:1.15}
+.seg button:not(.on),select,input.num,.chk{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.14)}
+.seg button{font-size:13px;padding:9px 4px;min-width:0}
+.card{background:rgba(26,15,51,.5);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+select,input.num{font-size:14px;padding:9px}
+label{font-size:14px}
+.sub,.how{font-size:13px}
+button.go{font-size:17px;padding:12px}
+h1{font-size:40px}
+</style>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#080414">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+</head>
+<body>
+<canvas id="galaxy"></canvas>
+<button id="lang">🌐 PT</button>
+<div id="lock" style="padding:0 16px"><div class="card" style="max-width:420px;margin:12vh auto 0">
+<h1 style="font-size:44px">SENS<span>VIP</span></h1>
+<p class="sub">Digite sua chave de acesso para entrar.</p>
+<input id="keyIn" class="num" type="text" placeholder="SVIP-XXXX-XXXX-XXXX" autocapitalize="characters" autocomplete="off" style="text-transform:uppercase;text-align:center;letter-spacing:1px">
+<div class="err hide" id="keyErr"></div>
+<button class="go" id="keyBtn" style="margin:14px 0 0">ENTRAR</button>
+<p class="how" style="margin-top:12px">Não tem chave? Fale com o vendedor para comprar o acesso.</p>
+</div></div>
+<main id="app" class="hide">
+<div id="tabSensi" class="tab">
+<div id="topo" class="hide" style="text-align:right;margin-bottom:6px"><button class="pb" id="bUpd" style="padding:6px 12px;font-size:13px">🔄 Atualizar</button></div>
+<div class="notice hide" id="updBox"><span id="updTxt"></span> <button class="pb" id="bBaixar" style="padding:6px 12px;font-size:13px;margin-left:6px">⬇️ Baixar</button></div>
+<h1>SENS<span>VIP</span></h1>
+<p class="sub">Escolha seu celular e gere uma sensi para treinar e ajustar.</p>
+
+<div class="notice"><b>Atenção:</b> a resolução só funciona junto com a DPI. Se você ativar a resolução sem DPI, ela é ignorada e a sensi é calculada só pelo celular.</div>
+
+<div class="card">
+<label for="marca">Marca</label>
+<select id="marca"></select>
+<label for="modelo">Modelo</label>
+<select id="modelo"></select>
+<label>Nível do aparelho</label>
+<div class="seg" id="tier"></div>
+<label>Estilo de jogo</label>
+<div class="seg" id="estilo"></div>
+
+<label>Ajustes de tela</label>
+<label class="chk" id="cDpi"><input type="checkbox" id="dpi"> Usar DPI</label>
+<div class="seg hide" id="dpiModo" style="margin-top:8px"></div>
+<input type="number" id="dpiVal" class="num hide" min="120" max="3000" step="1" value="400" inputmode="numeric" placeholder="Digite a DPI (ex: 400)">
+<label class="chk dis" id="cRes"><input type="checkbox" id="res" disabled> Usar resolução</label>
+<div class="seg hide" id="resModo" style="margin-top:8px"></div>
+<select id="resVal" class="hide"></select>
+<label class="chk" id="cBtn"><input type="checkbox" id="btn"> Usar botão de tiro</label>
+<div class="seg hide" id="btnModo" style="margin-top:8px"></div>
+<input type="number" id="btnVal" class="num hide" min="10" max="100" step="1" value="50" inputmode="numeric" placeholder="Tamanho do botão (10 a 100%)">
+<div class="err hide" id="erro"></div>
+</div>
+
+<button class="go" id="gerar">GERAR SENSI</button>
+
+<div class="card hide" id="out">
+<h2 id="tit"></h2>
+<div id="lista"></div>
+<p class="how" id="ajuste"></p>
+<button class="go" id="copiar" style="font-size:18px;margin:10px 0 0">COPIAR SENSI</button>
+</div>
+
+<div class="card hide" id="dicas">
+<h2>Dicas para dar mais capa</h2>
+<p class="how" id="dicaEstilo"></p>
+<p class="how">1. <b>Mira na altura da cabeça:</b> ande já com a mira na cabeça do inimigo, não no peito.<br><br>2. <b>Treino de 10 minutos:</b> use o modo treino todo dia, sempre com a mesma sensi, para a mão criar memória.<br><br>3. <b>Uma mudança por vez:</b> mexa só em uma sensi, teste, e só depois mude outra.<br><br>4. <b>Fone de ouvido:</b> o som mostra onde o inimigo está, e você já chega com a mira certa.<br><br>5. <b>Puxada para cima:</b> treine arrastar o dedo devagar para cima, a partir do botão de tiro, ao abrir fogo, para segurar a mira na cabeça.<br><br>6. <b>Descanse a mão:</b> mão cansada erra mais. Faça pausas entre as partidas.</p>
+</div>
+
+<div class="card how">
+<b>Como aplicar DPI e resolução:</b> no Android, ative as opções de desenvolvedor e altere a "menor largura" (DPI). A resolução costuma ser alterada com Brevent ou ADB. Anote os valores originais para voltar ao normal. Mudar esses ajustes pode deixar a tela pequena demais ou bugar alguns apps.<br><br>
+A sensi gerada é um ponto de partida. Teste no treino e ajuste de 5 em 5 pontos.
+</div>
+</div>
+<div id="tabOtim" class="tab hide">
+<h2 style="font-size:32px;margin:0 0 4px">⚡ Otimização</h2>
+<p class="sub">Dicas para o celular render mais no jogo.</p>
+<div class="notice">O SensVIP <b>não mexe no seu celular</b> e não pede nenhuma permissão. São passos para <b>você</b> aplicar nas configurações do aparelho.</div>
+<div class="card"><h2>📱 Seu aparelho</h2><p class="how" id="info"></p></div>
+<div class="card hide" id="auto"><h2>🤖 Ajustes do celular</h2>
+<p class="how" id="autoPerm"></p>
+<button class="pb" id="aConn" style="width:100%">🔌 Conectar à Depuração sem fio</button>
+<label>Taxa da tela (Hz)</label><div class="seg" id="hzSel" style="flex-wrap:wrap"></div>
+<label>Brilho: <span id="brV"></span>%</label><input type="range" id="brR" min="5" max="100" style="width:100%;accent-color:#ff2d75">
+<label>Abrir configurações</label><div id="atalhos" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px"></div>
+<div style="display:grid;gap:6px;margin-top:10px"><button class="pb" id="aPerm">🔓 Liberar permissão de ajustes</button><button class="pb" id="aReset">↩️ Voltar a taxa da tela ao padrão</button></div>
+<p class="how" id="autoMsg" style="margin-top:10px"></p></div>
+<div class="card"><div class="seg" id="modoOt"></div><p class="how" id="chkProg" style="margin:10px 0 0"></p><div id="chkLista"></div></div>
+</div>
+<div id="tabFps" class="tab hide">
+<h2 style="font-size:32px;margin:0 0 4px">📈 FPS</h2>
+<p class="sub">Meça sua tela e escolha o FPS ideal.</p>
+<div class="card" style="text-align:center"><div id="fpsNow" style="font-size:84px;font-weight:800;line-height:1;background:linear-gradient(90deg,#00e5ff,#ff2d75);-webkit-background-clip:text;background-clip:text;color:transparent">--</div><div class="how">FPS agora</div><p class="how" id="fpsRes"></p><button class="go" id="fpsBtn" style="margin:12px 0 0">📈 MEDIR FPS</button></div>
+<div class="card"><label style="margin-top:0">FPS que você quer jogar</label><div class="seg" id="fpsSel" style="flex-wrap:wrap"></div><p class="how" id="fpsMsg" style="margin-top:12px"></p></div>
+<div class="card how">A medição mostra o que a <b>tela do celular</b> entrega no navegador. Não é o FPS de dentro do Free Fire, e o app não muda o FPS do jogo: você escolhe a opção nas configurações de gráficos do jogo. Se der 30, desligue a economia de bateria e meça de novo.</div>
+</div>
+</main>
+<nav id="nav"><button class="on" data-t="Sensi"><b>🎯</b>Sensi</button><button data-t="Otim"><b>⚡</b>Otimizar</button><button data-t="Fps"><b>📈</b>FPS</button></nav>
+
+<script>
+var MARCAS=["Samsung","Xiaomi","POCO","Redmi","Motorola","Realme","Infinix","Tecno","Itel","Oppo","Vivo","OnePlus","Honor","Huawei","Apple (iPhone)","Google Pixel","Asus ROG Phone","Nubia / RedMagic","Black Shark","Lenovo","Nokia","Sony Xperia","LG","ZTE","TCL","Meizu","Umidigi","Blackview","Cubot","Lava","Outra marca"];
+var GAMER=["Asus ROG Phone","Nubia / RedMagic","Black Shark"];
+var TIERS=[["Básico",0],["Intermediário",1],["Topo de linha",2]];
+var ESTILOS=[["Rush",0],["Equilibrado",1],["Longa distância",2]];
+var DPIS=[320,360,400,420,450,480];
+var RES=["720x1600","720x1520","1080x2400","1080x1920"];
+var BASE=[[92,88,84,78,50,72],[88,84,80,74,46,68],[84,80,76,70,42,64]];
+var NOMES=["Geral","Ponto vermelho","Mira 2x","Mira 4x","AWM","Olhar livre"];
+var P={"Samsung":"Galaxy ","Xiaomi":"Xiaomi ","Redmi":"Redmi ","POCO":"POCO ","Motorola":"Moto ","Realme":"realme ","Infinix":"Infinix ","Tecno":"Tecno ","Oppo":"OPPO ","Vivo":"vivo ","Honor":"Honor ","OnePlus":"OnePlus ","Google Pixel":"Pixel "};
+var D={
+"Apple (iPhone)":"#0 iPhone 6,iPhone 6 Plus,iPhone 6s,iPhone 6s Plus,iPhone SE (1ª ger.),iPhone 7,iPhone 7 Plus,#1 iPhone 8,iPhone 8 Plus,iPhone X,iPhone XR,iPhone XS,iPhone XS Max,iPhone SE (2ª ger.),iPhone 11,iPhone 11 Pro,iPhone 11 Pro Max,iPhone 12 mini,iPhone 12,iPhone SE (3ª ger.),iPhone 13 mini,iPhone 14,#2 iPhone 12 Pro,iPhone 12 Pro Max,iPhone 13,iPhone 13 Pro,iPhone 13 Pro Max,iPhone 14 Plus,iPhone 14 Pro,iPhone 14 Pro Max,iPhone 15,iPhone 15 Plus,iPhone 15 Pro,iPhone 15 Pro Max,iPhone 16e,iPhone 16,iPhone 16 Plus,iPhone 16 Pro,iPhone 16 Pro Max,iPhone 17,iPhone Air,iPhone 17 Pro,iPhone 17 Pro Max,iPhone 18 Pro,iPhone 18 Pro Max",
+"Samsung":"#0 A01,A02,A03,A03s,A04,A04e,A05,A06,M01,M02,M11,M12,M13,#1 A05s,A10,A11,A12,A13,A14,A15,A16,A21s,A22,A23,A24,A25,A26,A30,A31,A32,A33,A34,M14,M15,M21,M22,M23,M31,M32,M33,M34,M35,#2 A35,A36,A50,A51,A52,A52s,A53,A54,A55,A56,A71,A72,A73,M51,M52,M53,M54,M55,S10,S10+,S20,S20 FE,S20 Ultra,S21,S21 FE,S21+,S21 Ultra,S22,S22+,S22 Ultra,S23,S23 FE,S23+,S23 Ultra,S24,S24 FE,S24+,S24 Ultra,S25,S25 FE,S25+,S25 Ultra,S25 Edge,Z Flip 3,Z Flip 4,Z Flip 5,Z Flip 6,Z Flip 7,Z Fold 3,Z Fold 4,Z Fold 5,Z Fold 6,Z Fold 7",
+"Xiaomi":"#0 C85,#1 Mi A1,Mi A2,Mi 8,Mi 9,Mi 9T,Mi 10,Mi 10T,Mi 11 Lite,#2 Mi 11,11T,11T Pro,12,12 Pro,12T,12T Pro,13,13 Pro,13T,13T Pro,14,14T,14T Pro,14 Ultra,15,15T,15T Pro,15 Ultra,17,17 Pro,17 Ultra",
+"Redmi":"#0 C85,5,5A,5 Plus,6,6A,6 Pro,7,7A,8,8A,9A,9C,10A,10C,12C,13C,14C,15C,A1,A2,A3,A5,#1 9,9T,10,10 5G,12,12 5G,13,13 5G,Note 5,Note 6 Pro,Note 7,Note 8,Note 8 Pro,Note 9,Note 9S,Note 9 Pro,Note 10,Note 10S,Note 10 Pro,Note 11,Note 11S,Note 11 Pro,Note 12,Note 12S,Note 13,Note 14,#2 Note 12 Pro,Note 12 Pro+,Note 13 Pro,Note 13 Pro+,Note 14 Pro,Note 14 Pro+",
+"POCO":"#0 C40,C55,C65,C71,C75,C85,M3,M4,#1 M5,M5s,M6,M7,X3 NFC,X4 GT,X5,X6,X7,#2 F1,F2 Pro,F3,F4,F4 GT,F5,F5 Pro,F6,F6 Pro,F7,F7 Pro,F7 Ultra,M4 Pro,M6 Pro,M7 Pro,X3 Pro,X4 Pro,X5 Pro,X6 Pro,X7 Pro",
+"Motorola":"#0 E6,E7,E13,E14,E15,E20,E22,E32,E40,G05,G13,G14,G15,#1 G8 Power,G9 Play,G9 Power,G22,G23,G24,G32,G34,G35,G42,G52,G53,G54,G55,G60,G71,G72,G73,G84,G85,#2 Edge 20,Edge 30,Edge 40,Edge 50,Edge 60,Razr 40,Razr 50,Razr 60,G200",
+"Realme":"#0 C11,C15,C20,C21,C25,C30,C33,C35,C51,C53,C55,C61,C63,C65,C67,C71,C75,#1 Narzo 50,Narzo 60,Narzo 70,Note 50,8,9,10,11,12,13,14,#2 8 Pro,9 Pro,10 Pro,11 Pro,12 Pro,13 Pro,14 Pro,15 Pro,GT Neo 3,GT 5,GT 6,GT 7",
+"Infinix":"#0 Smart 5,Smart 6,Smart 7,Smart 8,Smart 9,Hot 9,Hot 10,Hot 11,Hot 12,#1 Hot 20,Hot 30,Hot 40,Hot 50,Note 11,Note 12,Note 30,Note 40,#2 Note 50,Zero 30,Zero 40,Zero Ultra,GT 20 Pro,GT 30 Pro",
+"Tecno":"#0 Spark 7,Spark 8,Spark 9,Spark 10,Spark 20,#1 Spark 30,Spark 40,Camon 18,Camon 19,Camon 20,Pova 3,Pova 4,#2 Pova 5,Pova 6,Camon 30,Phantom X2,Phantom X2 Pro",
+"Oppo":"#0 A15,A16,A17,A38,A57,#1 A58,A78,A79,Reno 6,Reno 7,Reno 8,#2 Reno 10,Reno 11,Reno 12,Reno 13,Find X5,Find X6,Find X7,Find X8",
+"Vivo":"#0 Y12,Y15,Y20,Y21,Y22,Y27,Y28,#1 Y36,V21,V23,V25,V27,V29,#2 V30,V40,V50,X60,X70,X80,X90,X100,X200",
+"Honor":"#0 X6,X7,#1 X8,X9,70,90,#2 Magic 5,Magic 6,Magic 7",
+"OnePlus":"#1 Nord,Nord 2,Nord CE,Nord CE 3,#2 7T,8,9,10 Pro,11,12,13",
+"Google Pixel":"#1 3,4,5,6,#2 7,8,9,9 Pro,10",
+"Asus ROG Phone":"#2 ROG Phone,ROG Phone 2,ROG Phone 3,ROG Phone 5,ROG Phone 6,ROG Phone 7,ROG Phone 8,ROG Phone 9,#1 Zenfone 8,Zenfone 9,Zenfone 10,Zenfone 11",
+"Nubia / RedMagic":"#2 RedMagic 5G,RedMagic 6,RedMagic 7,RedMagic 8 Pro,RedMagic 9 Pro,RedMagic 10 Pro,RedMagic 10S Pro",
+"Black Shark":"#2 Black Shark 2,Black Shark 3,Black Shark 4,Black Shark 5,Black Shark 5 Pro"
+};
+var M={};
+Object.keys(D).forEach(function(b){var t=1;M[b]=[];D[b].split(",").forEach(function(s){s=s.trim();if(s[0]==="#"){t=+s[1];s=s.slice(2).trim()}M[b].push([(P[b]||"")+s,t])})});
+var st={tier:1,estilo:1,modo:0,rmodo:0,bmodo:0};
+
+function $(i){return document.getElementById(i)}
+function fillModelos(){
+  var m=$("marca").value,sel=$("modelo");sel.innerHTML="";
+  (M[m]||[]).forEach(function(x,i){var o=document.createElement("option");o.value=i;o.textContent=x[0];sel.appendChild(o)});
+  var o=document.createElement("option");o.value="-1";o.textContent="Outro modelo (não listado)";sel.appendChild(o);
+  pickModelo();
+}
+function pickModelo(){
+  var m=$("marca").value,i=parseInt($("modelo").value,10);
+  if(i>=0&&M[m]){st.tier=M[m][i][1];[].forEach.call($("tier").children,function(c,k){c.className=(k===st.tier)?"on":""})}
+}
+var lastTxt="";
+var DICAS=["Seu estilo é rush: no combate de perto, faça movimentos curtos e treine rajadas de 3 a 5 balas com o ponto vermelho.","Seu estilo é equilibrado: treine a troca rápida de mira entre o ponto vermelho e a 2x, para lutar perto e médio.","Seu estilo é longa distância: faça movimentos pequenos e treine a 4x e a AWM, parado e em movimento lento."];
+$("copiar").onclick=function(){
+  var b=$("copiar");
+  function ok(){b.textContent="COPIADO!";setTimeout(function(){b.textContent="COPIAR SENSI"},2000)}
+  function fb(){var t=document.createElement("textarea");t.value=lastTxt;document.body.appendChild(t);t.select();try{document.execCommand("copy");ok()}catch(e){}document.body.removeChild(t)}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(lastTxt).then(ok,fb)}else{fb()}
+};
+var KEYS=["f1669bbf65f80c6026d9fcc9c05670d8231d5873f59617b507194f12d6d7aea9","ed5e29c75af8fd7febda22d984021581b564e9b934854dee1881d5358a480f6f","93f39b3d093b6516ff19f0734826e32ff5dbb32f6d77ca060008eee874a25304","dbbb078ae1e07cda3b4b29fcfbbb0a5082cfc8fb51bd20203f2ffcc27096a191","355e96ff6f2d6011fdb35cf287480dc9c84f92cc571efb3678b153a161baeac6","19df64fd62a1f9af285dd4f2efef8d245e41b2f6cf46c67924e42b9fa10fc13b","855e10ce2dd469661d36ff35a26061b8d61d2d38ae79f05aae37fda4e3cbdaeb","b9db47e0d0a3a7e371465b2bf60faa7dac1b015d4cf868162ca670828cf73887","032c5dd5e5f69945791d4e68fa52d96b91cbe8f29286ddd605556e348c4f7af2","2ea5e64c3f4b4cffca215ca778edc2832d7ca8667f5a37796c13919b7ab4b2fd"];
+async function sha(s){var b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(s));return Array.from(new Uint8Array(b)).map(function(x){return x.toString(16).padStart(2,"0")}).join("")}
+function keyErr(m){var e=$("keyErr");e.textContent=m;e.className="err"}
+function unlock(){$("lock").className="hide";$("app").className="";$("nav").className="on"}
+async function tryKey(k,silent){
+  k=(k||"").trim().toUpperCase();
+  var h;
+  try{h=await sha("sensvip:"+k)}catch(e){if(!silent)keyErr("Seu navegador não conseguiu verificar a chave. Abra no Chrome.");return}
+  var L=KEYS.slice();try{var rr=await fetch((window.Android?"https://sensvff.github.io/SENSVIP/":"")+"keys.json",{cache:"no-store"});if(rr.ok)L=L.concat(await rr.json())}catch(e){}
+  if(L.indexOf(h)>-1){try{localStorage.setItem("sv_key",k)}catch(e){}unlock()}
+  else if(!silent){keyErr("Chave inválida. Confira e tente de novo.")}
+}
+$("keyBtn").onclick=function(){tryKey($("keyIn").value)};
+$("keyIn").onkeydown=function(e){if(e.key==="Enter")tryKey($("keyIn").value)};
+try{var sk=localStorage.getItem("sv_key");if(sk)tryKey(sk,true)}catch(e){}
+var RM=matchMedia("(prefers-reduced-motion:reduce)").matches;
+(function(){
+  var c=$("galaxy"),g=c.getContext("2d"),S=[],W,H;
+  function rs(){W=c.width=innerWidth;H=c.height=innerHeight}
+  rs();addEventListener("resize",rs);
+  for(var i=0;i<130;i++)S.push({x:Math.random(),y:Math.random(),r:Math.random()*1.6+.3,s:Math.random()*.0004+.0001,p:Math.random()*6});
+  function f(t){
+    g.clearRect(0,0,W,H);
+    S.forEach(function(s){s.y+=s.s;if(s.y>1)s.y=0;g.globalAlpha=.4+.6*Math.abs(Math.sin(t/900+s.p));g.fillStyle="#fff";g.beginPath();g.arc(s.x*W,s.y*H,s.r,0,6.3);g.fill()});
+    if(!RM)requestAnimationFrame(f);
+  }
+  f(0);
+})();
+function burst(ev){
+  if(RM)return;
+  var cx=ev.clientX||innerWidth/2,cy=ev.clientY||innerHeight/2,cols=["#ff2d75","#ffb800","#00e5ff","#7c3aed"];
+  for(var i=0;i<12;i++){
+    var d=document.createElement("i");d.className="spark";d.style.left=cx+"px";d.style.top=cy+"px";d.style.background=cols[i%4];document.body.appendChild(d);
+    var a=Math.PI*2*i/12,dist=40+Math.random()*30;
+    d.animate([{transform:"translate(0,0) scale(1)",opacity:1},{transform:"translate("+Math.cos(a)*dist+"px,"+Math.sin(a)*dist+"px) scale(0)",opacity:0}],{duration:600,easing:"ease-out"}).onfinish=(function(el){return function(){el.remove()}})(d);
+  }
+}
+document.addEventListener("click",function(ev){var t=ev.target;if(t.closest&&(t.closest(".seg button")||t.tagName==="INPUT"||t.id==="gerar"))burst(ev)});
+[].forEach.call($("nav").children,function(b){b.onclick=function(){
+  ["Sensi","Otim","Fps"].forEach(function(n){$("tab"+n).className="tab"+(n===b.dataset.t?"":" hide")});
+  [].forEach.call($("nav").children,function(c){c.className=c===b?"on":""});scrollTo(0,0)}});
+var modo="perf",feito={};
+try{feito=JSON.parse(localStorage.getItem("sv_chk")||"{}")}catch(e){}
+var CHK={perf:["Fechar os apps em segundo plano","Desligar a economia de bateria enquanto joga","Ativar o modo jogo ou desempenho do celular, se tiver","Deixar pelo menos 2 GB de espaço livre","Reiniciar o celular antes de jogar","Usar Wi-Fi estável ou 4G/5G com sinal bom"],eco:["Ativar a economia de bateria","Baixar o brilho da tela","Reduzir a taxa de atualização da tela para 60 Hz","Escolher gráficos mais baixos no jogo","Desligar a vibração e o som dos toques","Fechar os apps em segundo plano"]};
+function drawChk(){
+  var h="",n=0;
+  CHK[modo].forEach(function(t,i){var k=modo+i,on=!!feito[k];if(on)n++;h+='<label class="chk"><input type="checkbox" data-k="'+k+'"'+(on?" checked":"")+'> '+t+'</label>'});
+  $("chkLista").innerHTML=h;$("chkProg").textContent=n+" de "+CHK[modo].length+" feitos";
+}
+$("chkLista").onchange=function(e){feito[e.target.dataset.k]=e.target.checked;try{localStorage.setItem("sv_chk",JSON.stringify(feito))}catch(x){}drawChk()};
+[["⚡ Desempenho","perf"],["🔋 Economia","eco"]].forEach(function(a){var b=document.createElement("button");b.textContent=a[0];if(a[1]===modo)b.className="on";b.onclick=function(){modo=a[1];[].forEach.call($("modoOt").children,function(c){c.className=""});b.className="on";drawChk()};$("modoOt").appendChild(b)});
+drawChk();
+(function(){
+  var l=["Tela: "+Math.round(screen.width*devicePixelRatio)+"x"+Math.round(screen.height*devicePixelRatio)];
+  if(navigator.hardwareConcurrency)l.push("Núcleos do processador: "+navigator.hardwareConcurrency);
+  if(navigator.deviceMemory)l.push("Memória (aprox.): "+navigator.deviceMemory+" GB");
+  var bat="";
+  function show(){$("info").innerHTML=l.join("<br>")+(bat?"<br>"+bat:"")}
+  show();
+  if(navigator.getBattery)navigator.getBattery().then(function(b){
+    function u(){bat="Bateria: "+Math.round(b.level*100)+"% ("+(b.charging?"carregando":"na bateria")+")";show()}
+    u();b.onlevelchange=u;b.onchargingchange=u}).catch(function(){});
+})();
+var medHz=0,selFps=60,fpsRun=false;
+var DFPS={30:"Mais estável e gasta menos bateria. Bom para celulares fracos.",45:"Meio-termo entre estabilidade e fluidez.",60:"Padrão e equilibrado, funciona na maioria dos celulares.",90:"Bem fluido, mas esquenta e gasta mais bateria.",120:"Muito fluido. Precisa de tela de 120 Hz e celular forte.",144:"Para celulares gamer com tela de 144 Hz.",165:"Para celulares gamer com tela de 165 Hz.",240:"Só para poucos modelos gamer com tela de 240 Hz."};
+function fpsMsg(){
+  $("fpsMsg").textContent="Escolhido: "+selFps+" FPS. "+DFPS[selFps]+(medHz&&selFps>medHz+5?" ⚠️ Sua tela mediu cerca de "+medHz+" Hz, então valores acima disso não vão adiantar.":"")+" Escolha essa opção nas configurações de gráficos do jogo (aparece só o que o seu aparelho aceita).";
+}
+[30,45,60,90,120,144,165,240].forEach(function(v){var b=document.createElement("button");b.textContent=v;b.style.flex="1 0 22%";if(v===selFps)b.className="on";b.onclick=function(){selFps=v;[].forEach.call($("fpsSel").children,function(c){c.className=""});b.className="on";fpsMsg()};$("fpsSel").appendChild(b)});
+fpsMsg();
+$("fpsBtn").onclick=function(){
+  if(fpsRun)return;fpsRun=true;
+  var b=$("fpsBtn"),t0=0,w0=0,wn=0,n=0,mn=1e9,mx=0,last=0;
+  b.textContent="Medindo...";
+  function f(t){
+    if(!t0){t0=w0=last=t;requestAnimationFrame(f);return}
+    var dt=t-last;last=t;if(dt>0){var x=1000/dt;if(x<mn)mn=x;if(x>mx)mx=x}
+    n++;wn++;
+    if(t-w0>=250){$("fpsNow").textContent=Math.round(wn*1000/(t-w0));w0=t;wn=0}
+    if(t-t0<4000){requestAnimationFrame(f);return}
+    var avg=n*1000/(t-t0),L=[30,60,72,90,120,144,165,240];
+    medHz=L.reduce(function(a,c){return Math.abs(c-avg)<Math.abs(a-avg)?c:a});
+    $("fpsNow").textContent=Math.round(avg);
+    $("fpsRes").textContent="Média "+Math.round(avg)+" FPS • mínimo "+Math.round(mn)+" • máximo "+Math.round(mx)+". Sua tela parece ser de cerca de "+medHz+" Hz.";
+    fpsMsg();fpsRun=false;b.textContent="📈 MEDIR DE NOVO";
+  }
+  requestAnimationFrame(f);
+};
+(function(){
+  if(!window.Android)return;
+  $("auto").className="card";
+  function msg(m){$("autoMsg").textContent=m}
+  function ver(){var ok=Android.canWrite();$("autoPerm").textContent=ok?"✅ Permissão de ajustes liberada":"⚠️ Libere a permissão de ajustes para mudar Hz e brilho";return ok}
+  ver();
+  document.addEventListener("visibilitychange",function(){if(!document.hidden)ver()});
+  $("aConn").onclick=function(){Android.abrir("sem_fio");msg("Ligue a Depuração sem fio. O SensVIP ainda não conecta sozinho a ela.")};
+  $("aPerm").onclick=function(){Android.openWritePermission()};
+  $("aReset").onclick=function(){msg(Android.resetRefreshRate())};
+  [30,45,60,90,120,144,165,240].forEach(function(h){var b=document.createElement("button");b.textContent=h;b.style.flex="1 0 22%";b.onclick=function(){if(!ver()){msg("Libere a permissão primeiro.");return}msg(Android.setRefreshRate(h))};$("hzSel").appendChild(b)});
+  var r=$("brR");r.value=Android.getBrightness();$("brV").textContent=r.value;
+  r.oninput=function(){$("brV").textContent=r.value;if(ver())Android.setBrightness(+r.value)};
+  [["🖥️ Tela","tela"],["🔋 Bateria","bateria"],["🛠️ Desenvolvedor","dev"],["📡 Sem fio","sem_fio"],["🔊 Som","som"],["💾 Armazenamento","armazenamento"],["📱 Apps","apps"],["📶 Rede","rede"]].forEach(function(a){var b=document.createElement("button");b.className="pb";b.textContent=a[0];b.onclick=function(){Android.abrir(a[1])};$("atalhos").appendChild(b)});
+})();
+(function(){
+  if(!window.Android)return;
+  $("topo").className="";
+  var URL="https://github.com/sensvff/sensvip-android/releases/latest/download/SensVIP.apk";
+  function box(t,baixar){$("updTxt").textContent=t;$("bBaixar").style.display=baixar?"":"none";$("updBox").className="notice"}
+  function chk(manual){
+    fetch("https://api.github.com/repos/sensvff/sensvip-android/releases/latest").then(function(r){return r.json()}).then(function(j){
+      var n=parseInt(String(j.tag_name||"").replace(/\D/g,""),10),v=Android.versao();
+      if(n>v)box("Nova vers\u00e3o "+j.tag_name+" dispon\u00edvel!",true);
+      else if(manual)box("Voc\u00ea j\u00e1 est\u00e1 na vers\u00e3o mais nova.",false);
+    }).catch(function(){if(manual)box("N\u00e3o consegui verificar. Confira a internet.",false)});
+  }
+  $("bUpd").onclick=function(){chk(true)};
+  $("bBaixar").onclick=function(){Android.abrirLink(URL)};
+  chk(false);
+})();
+(function(){
+  var Q={en:{},es:{}},LANG="pt",NOM={pt:"PT",en:"EN",es:"ES"};
+  var P=[[/^(\d+) de (\d+) feitos$/,"$1 of $2 done","$1 de $2 hechos"],[/^Nova versão (.+) disponível!$/,"New version $1 available!","¡Nueva versión $1 disponible!"]];
+  [
+  ["Digite sua chave de acesso para entrar.","Enter your access key to continue.","Escribe tu clave de acceso para entrar."],
+  ["ENTRAR","ENTER","ENTRAR"],
+  ["Não tem chave? Fale com o vendedor para comprar o acesso.","No key? Talk to the seller to buy access.","¿No tienes clave? Habla con el vendedor para comprar el acceso."],
+  ["Chave inválida. Confira e tente de novo.","Invalid key. Check it and try again.","Clave inválida. Revísala e inténtalo de nuevo."],
+  ["🔄 Atualizar","🔄 Update","🔄 Actualizar"],["⬇️ Baixar","⬇️ Download","⬇️ Descargar"],
+  ["Você já está na versão mais nova.","You already have the latest version.","Ya tienes la versión más reciente."],
+  ["Não consegui verificar. Confira a internet.","Could not check. Check your connection.","No pude verificar. Revisa tu conexión."],
+  ["Escolha seu celular e gere uma sensi para treinar e ajustar.","Pick your phone and generate a sensitivity to train and fine-tune.","Elige tu celular y genera una sensibilidad para entrenar y ajustar."],
+  ["Atenção:","Attention:","Atención:"],
+  ["a resolução só funciona junto com a DPI. Se você ativar a resolução sem DPI, ela é ignorada e a sensi é calculada só pelo celular.","resolution only works together with DPI. If you enable it without DPI, it is ignored and the sensitivity is calculated from the phone only.","la resolución solo funciona junto con el DPI. Si la activas sin DPI, se ignora y la sensibilidad se calcula solo con el celular."],
+  ["Marca","Brand","Marca"],["Modelo","Model","Modelo"],["Nível do aparelho","Device level","Nivel del dispositivo"],["Estilo de jogo","Play style","Estilo de juego"],["Ajustes de tela","Screen settings","Ajustes de pantalla"],
+  ["Usar DPI","Use DPI","Usar DPI"],["Usar resolução","Use resolution","Usar resolución"],["Usar botão de tiro","Use fire button","Usar botón de disparo"],
+  ["Digite a DPI (ex: 400)","Enter the DPI (e.g. 400)","Escribe el DPI (ej: 400)"],["Tamanho do botão (10 a 100%)","Button size (10 to 100%)","Tamaño del botón (10 a 100%)"],
+  ["Eu escolho a DPI","I choose the DPI","Yo elijo el DPI"],["DPI automática","Automatic DPI","DPI automático"],["Eu escolho a resolução","I choose the resolution","Yo elijo la resolución"],["Resolução automática","Automatic resolution","Resolución automática"],["Eu escolho o tamanho","I choose the size","Yo elijo el tamaño"],["Botão automático","Automatic button","Botón automático"],
+  ["Básico","Basic","Básico"],["Intermediário","Intermediate","Intermedio"],["Topo de linha","Flagship","Gama alta"],["Equilibrado","Balanced","Equilibrado"],["Longa distância","Long range","Larga distancia"],["Outra marca","Other brand","Otra marca"],["Outro modelo (não listado)","Other model (not listed)","Otro modelo (no listado)"],
+  ["GERAR SENSI","GENERATE SENSI","GENERAR SENSI"],["COPIAR SENSI","COPY SENSI","COPIAR SENSI"],["COPIADO!","COPIED!","¡COPIADO!"],
+  ["Geral","General","General"],["Ponto vermelho","Red dot","Punto rojo"],["Mira 2x","2x scope","Mira 2x"],["Mira 4x","4x scope","Mira 4x"],["Olhar livre","Free look","Vista libre"],["Botão de tiro","Fire button","Botón de disparo"],["Botão de tiro (automático)","Fire button (automatic)","Botón de disparo (automático)"],
+  ["Dicas para dar mais capa","Tips for more headshots","Consejos para más headshots"],
+  ["Mira na altura da cabeça:","Aim at head height:","Mira a la altura de la cabeza:"],["ande já com a mira na cabeça do inimigo, não no peito.","walk with your crosshair already on the enemy's head, not the chest.","camina ya con la mira en la cabeza del enemigo, no en el pecho."],
+  ["Treino de 10 minutos:","10-minute training:","Entrenamiento de 10 minutos:"],["use o modo treino todo dia, sempre com a mesma sensi, para a mão criar memória.","use training mode every day, always with the same sensitivity, so your hand builds muscle memory.","usa el modo entrenamiento todos los días, siempre con la misma sensibilidad, para crear memoria muscular."],
+  ["Uma mudança por vez:","One change at a time:","Un cambio a la vez:"],["mexa só em uma sensi, teste, e só depois mude outra.","change only one setting, test it, then change another.","cambia solo una sensibilidad, prueba y luego cambia otra."],
+  ["Fone de ouvido:","Headphones:","Auriculares:"],["o som mostra onde o inimigo está, e você já chega com a mira certa.","sound shows where the enemy is, so you arrive with the right aim.","el sonido muestra dónde está el enemigo y llegas con la mira correcta."],
+  ["Puxada para cima:","Pull up:","Arrastre hacia arriba:"],["treine arrastar o dedo devagar para cima, a partir do botão de tiro, ao abrir fogo, para segurar a mira na cabeça.","practice slowly dragging your finger up from the fire button when you start shooting, to hold the crosshair on the head.","practica arrastrar el dedo despacio hacia arriba desde el botón de disparo al abrir fuego, para mantener la mira en la cabeza."],
+  ["Descanse a mão:","Rest your hand:","Descansa la mano:"],["mão cansada erra mais. Faça pausas entre as partidas.","a tired hand misses more. Take breaks between matches.","una mano cansada falla más. Haz pausas entre partidas."],
+  ["Como aplicar DPI e resolução:","How to apply DPI and resolution:","Cómo aplicar DPI y resolución:"],
+  ["⚡ Otimização","⚡ Optimization","⚡ Optimización"],["Dicas para o celular render mais no jogo.","Tips to get more performance from your phone in the game.","Consejos para que el celular rinda más en el juego."],
+  ["não mexe no seu celular","does not change your phone","no modifica tu celular"],["e não pede nenhuma permissão. São passos para","and asks for no permission. These are steps for","y no pide ningún permiso. Son pasos para que"],["você","you","tú"],["aplicar nas configurações do aparelho.","to apply in your device settings.","los apliques en los ajustes del dispositivo."],
+  ["📱 Seu aparelho","📱 Your device","📱 Tu dispositivo"],["⚡ Desempenho","⚡ Performance","⚡ Rendimiento"],["🔋 Economia","🔋 Battery saving","🔋 Ahorro"],
+  ["Fechar os apps em segundo plano","Close background apps","Cerrar las apps en segundo plano"],["Desligar a economia de bateria enquanto joga","Turn off battery saver while playing","Desactivar el ahorro de batería al jugar"],["Ativar o modo jogo ou desempenho do celular, se tiver","Turn on the phone's game or performance mode, if available","Activar el modo juego o rendimiento del celular, si lo tiene"],["Deixar pelo menos 2 GB de espaço livre","Keep at least 2 GB of free space","Dejar al menos 2 GB de espacio libre"],["Reiniciar o celular antes de jogar","Restart the phone before playing","Reiniciar el celular antes de jugar"],["Usar Wi-Fi estável ou 4G/5G com sinal bom","Use stable Wi-Fi or 4G/5G with good signal","Usar Wi-Fi estable o 4G/5G con buena señal"],
+  ["Ativar a economia de bateria","Turn on battery saver","Activar el ahorro de batería"],["Baixar o brilho da tela","Lower the screen brightness","Bajar el brillo de la pantalla"],["Reduzir a taxa de atualização da tela para 60 Hz","Reduce the screen refresh rate to 60 Hz","Reducir la frecuencia de la pantalla a 60 Hz"],["Escolher gráficos mais baixos no jogo","Choose lower graphics in the game","Elegir gráficos más bajos en el juego"],["Desligar a vibração e o som dos toques","Turn off vibration and touch sounds","Desactivar la vibración y el sonido al tocar"],
+  ["🤖 Ajustes do celular","🤖 Phone settings","🤖 Ajustes del celular"],["🔌 Conectar à Depuração sem fio","🔌 Connect to Wireless debugging","🔌 Conectar a la Depuración inalámbrica"],["Taxa da tela (Hz)","Screen refresh rate (Hz)","Frecuencia de pantalla (Hz)"],["Brilho:","Brightness:","Brillo:"],["Abrir configurações","Open settings","Abrir ajustes"],
+  ["🔓 Liberar permissão de ajustes","🔓 Grant settings permission","🔓 Conceder permiso de ajustes"],["↩️ Voltar a taxa da tela ao padrão","↩️ Reset refresh rate to default","↩️ Restaurar la frecuencia por defecto"],
+  ["✅ Permissão de ajustes liberada","✅ Settings permission granted","✅ Permiso de ajustes concedido"],["⚠️ Libere a permissão de ajustes para mudar Hz e brilho","⚠️ Grant the settings permission to change Hz and brightness","⚠️ Concede el permiso de ajustes para cambiar Hz y brillo"],["Libere a permissão primeiro.","Grant the permission first.","Concede el permiso primero."],
+  ["Ligue a Depuração sem fio. O SensVIP ainda não conecta sozinho a ela.","Turn on Wireless debugging. SensVIP cannot connect to it by itself yet.","Activa la Depuración inalámbrica. SensVIP aún no se conecta solo."],
+  ["🖥️ Tela","🖥️ Display","🖥️ Pantalla"],["🔋 Bateria","🔋 Battery","🔋 Batería"],["🛠️ Desenvolvedor","🛠️ Developer","🛠️ Desarrollador"],["📡 Sem fio","📡 Wireless","📡 Inalámbrico"],["🔊 Som","🔊 Sound","🔊 Sonido"],["💾 Armazenamento","💾 Storage","💾 Almacenamiento"],["📶 Rede","📶 Network","📶 Red"],
+  ["Meça sua tela e escolha o FPS ideal.","Measure your screen and pick the ideal FPS.","Mide tu pantalla y elige el FPS ideal."],["FPS agora","FPS now","FPS ahora"],["📈 MEDIR FPS","📈 MEASURE FPS","📈 MEDIR FPS"],["📈 MEDIR DE NOVO","📈 MEASURE AGAIN","📈 MEDIR OTRA VEZ"],["Medindo...","Measuring...","Midiendo..."],["FPS que você quer jogar","FPS you want to play at","FPS con el que quieres jugar"],
+  ["A medição mostra o que a","The measurement shows what the","La medición muestra lo que la"],["tela do celular","phone screen","pantalla del celular"],
+  ["entrega no navegador. Não é o FPS de dentro do Free Fire, e o app não muda o FPS do jogo: você escolhe a opção nas configurações de gráficos do jogo. Se der 30, desligue a economia de bateria e meça de novo.","delivers in the browser. It is not the FPS inside Free Fire, and the app does not change the game's FPS: you pick the option in the game's graphics settings. If it shows 30, turn off battery saver and measure again.","entrega en el navegador. No es el FPS dentro de Free Fire y la app no cambia el FPS del juego: eliges la opción en los ajustes de gráficos del juego. Si marca 30, desactiva el ahorro de batería y mide de nuevo."],
+  ["Otimizar","Optimize","Optimizar"]
+  ].forEach(function(r){Q.en[r[0]]=r[1];Q.es[r[0]]=r[2]});
+  function look(o){
+    if(LANG==="pt")return o;
+    var d=Q[LANG][o];if(d)return d;
+    for(var i=0;i<P.length;i++)if(P[i][0].test(o))return o.replace(P[i][0],P[i][LANG==="en"?1:2]);
+    return o;
+  }
+  function tn(n){
+    var v=n.nodeValue,o,l="",t="";
+    if(n._t===v){o=n._o;l=n._l;t=n._r}
+    else{var m=v.match(/^(\s*)([\s\S]*?)(\s*)$/);l=m[1];o=m[2];t=m[3];n._o=o;n._l=l;n._r=t}
+    var nv=l+look(o)+t;n._t=nv;if(nv!==v)n.nodeValue=nv;
+  }
+  function walk(r){
+    var w=document.createTreeWalker(r,4),n;
+    while(n=w.nextNode()){if(/^(SCRIPT|STYLE)$/.test(n.parentNode.nodeName))continue;if(n.nodeValue.trim())tn(n)}
+  }
+  function setLang(l){
+    LANG=l;try{localStorage.setItem("sv_lang",l)}catch(x){}
+    walk(document.body);
+    [].forEach.call(document.querySelectorAll("[placeholder]"),function(e){if(e._p===undefined)e._p=e.placeholder;e.placeholder=look(e._p)});
+    $("lang").textContent="🌐 "+NOM[l];
+  }
+  $("lang").onclick=function(){setLang(LANG==="pt"?"en":LANG==="en"?"es":"pt")};
+  new MutationObserver(function(ms){ms.forEach(function(m){
+    if(m.type==="characterData"){if(m.target.nodeValue.trim())tn(m.target)}
+    else m.addedNodes.forEach(function(a){if(a.nodeType===3){if(a.nodeValue.trim())tn(a)}else if(a.nodeType===1)walk(a)})
+  })}).observe(document.body,{childList:true,subtree:true,characterData:true});
+  var sv="pt";try{sv=localStorage.getItem("sv_lang")||"pt"}catch(x){}
+  setLang(sv);
+})();
+function autoBtn(marca,dpi){
+  var b=[55,50,45][st.tier]+[10,0,-5][st.estilo];
+  if(dpi)b+=Math.round(Math.log2(dpi/320)*6);
+  return Math.max(10,Math.min(100,b));
+}
+function autoRes(marca){
+  if(GAMER.indexOf(marca)>-1&&st.tier>0)return "1080x2400";
+  return ["720x1520","720x1600","1080x2400"][st.tier];
+}
+function autoDpi(marca){
+  var base=[360,420,480][st.tier]+[-40,0,40][st.estilo];
+  if(GAMER.indexOf(marca)>-1)base+=40;
+  return base;
+}
+function seg(id,arr,key){
+  var el=$(id);
+  arr.forEach(function(a){
+    var b=document.createElement("button");
+    b.textContent=a[0];
+    if(st[key]===a[1])b.className="on";
+    b.onclick=function(){st[key]=a[1];[].forEach.call(el.children,function(c){c.className=""});b.className="on";sync()};
+    el.appendChild(b);
+  });
+}
+MARCAS.forEach(function(m){var o=document.createElement("option");o.textContent=m;$("marca").appendChild(o)});
+RES.forEach(function(r){var o=document.createElement("option");o.value=r;o.textContent=r;$("resVal").appendChild(o)});
+seg("tier",TIERS,"tier");seg("estilo",ESTILOS,"estilo");seg("dpiModo",[["Eu escolho a DPI",0],["DPI automática",1]],"modo");seg("resModo",[["Eu escolho a resolução",0],["Resolução automática",1]],"rmodo");
+seg("btnModo",[["Eu escolho o tamanho",0],["Botão automático",1]],"bmodo");
+$("marca").onchange=fillModelos;$("modelo").onchange=pickModelo;fillModelos();
+
+function sync(){
+  var d=$("dpi").checked;
+  $("dpiModo").className=d?"seg":"seg hide";
+  $("dpiVal").className=(d&&st.modo===0)?"num":"num hide";
+  $("res").disabled=!d;
+  $("cRes").className="chk"+(d?"":" dis");
+  if(!d){$("res").checked=false}
+  var rOn=$("res").checked&&d;
+  $("resModo").className=rOn?"seg":"seg hide";
+  $("resVal").className=(rOn&&st.rmodo===0)?"":"hide";
+  var bOn=$("btn").checked;
+  $("btnModo").className=bOn?"seg":"seg hide";
+  $("btnVal").className=(bOn&&st.bmodo===0)?"num":"num hide";
+}
+$("dpi").onchange=sync;$("res").onchange=sync;$("btn").onchange=sync;
+$("cRes").onclick=function(){
+  if(!$("dpi").checked){
+    var e=$("erro");e.textContent="Ative a DPI primeiro. Sem DPI, a resolução não serve para a sensi.";e.className="err";
+    setTimeout(function(){e.className="err hide"},4000);
+  }
+};
+
+$("gerar").onclick=function(){
+  var marca=$("marca").value,dpiOn=$("dpi").checked,resOn=$("res").checked&&dpiOn;
+  var v=BASE[st.tier].slice();
+  var estilo=st.estilo;
+  if(estilo===0){v[0]+=4;v[1]+=4;v[2]+=2}
+  if(estilo===2){v[0]-=4;v[1]-=3;v[3]+=4;v[4]+=4}
+  if(GAMER.indexOf(marca)>-1){v=v.map(function(x){return x+2})}
+  if(marca==="Apple (iPhone)"){v=v.map(function(x){return x-3})}
+  var dpi=0,desc="Sem DPI";
+  if(dpiOn){
+    dpi=(st.modo===1)?autoDpi(marca):parseInt($("dpiVal").value,10);
+    if(isNaN(dpi)||dpi<120||dpi>3000){var e=$("erro");e.textContent="Digite uma DPI entre 120 e 3000.";e.className="err";setTimeout(function(){e.className="err hide"},4000);return}
+    var cut=Math.round(Math.log2(dpi/320)*8);
+    v=v.map(function(x,i){return i===4?x-Math.round(cut/2):x-cut});
+    desc="DPI "+dpi+(st.modo===1?" (automática)":"");
+    if(resOn){
+      var r=(st.rmodo===1)?autoRes(marca):$("resVal").value;
+      var rw=parseInt(r,10),rd=Math.round((1080-rw)/120);v=v.map(function(x){return x+rd});
+      desc+=" + resolução "+r+(st.rmodo===1?" (automática)":"");
+    }
+  }
+  var bv=null,bn=(st.bmodo===1);
+  if($("btn").checked){
+    if(bn){bv=autoBtn(marca,dpi)}else{bv=parseInt($("btnVal").value,10);if(isNaN(bv)||bv<10||bv>100){var e=$("erro");e.textContent="Digite um tamanho de botão entre 10 e 100.";e.className="err";setTimeout(function(){e.className="err hide"},4000);return}}
+    v=v.map(function(x,i){return x-Math.round((bv-50)/8*(i===4?0.5:1))});
+  }
+  v=v.map(function(x){return Math.max(1,Math.min(200,Math.round(x*2)))});
+  var mi=parseInt($("modelo").value,10),nome=(mi>=0&&M[marca])?M[marca][mi][0]:marca+" (outro modelo)";
+  $("tit").textContent=nome+" • "+desc;
+  var h="";
+  v.forEach(function(x,i){h+='<div class="row"><div class="top"><span>'+NOMES[i]+'</span><span>'+x+'</span></div><div class="bar"><i style="width:'+(x/2)+'%"></i></div></div>'});
+  if(bv!==null){if(bn){}else{bv=parseInt($("btnVal").value,10);if(isNaN(bv)||bv<10||bv>100){var e=$("erro");e.textContent="Digite um tamanho de botão entre 10 e 100.";e.className="err";setTimeout(function(){e.className="err hide"},4000);return}}h+='<div class="row"><div class="top"><span>Botão de tiro'+(bn?' (automático)':'')+'</span><span>'+bv+'%</span></div><div class="bar"><i style="width:'+bv+'%"></i></div></div>'}
+  $("lista").innerHTML=h;
+  lastTxt=nome+" • "+desc+"\n"+v.map(function(x,i){return NOMES[i]+": "+x}).join("\n")+(bv!==null?"\nBotão de tiro: "+bv+"%":"")+"\nFeito no SensVIP";
+  $("dicas").className="card";["out","dicas"].forEach(function(id){var el=$(id);el.style.animation="none";void el.offsetWidth;el.style.animation=""});
+  $("dicaEstilo").textContent=DICAS[st.estilo];
+  $("ajuste").innerHTML="Ficou muito rápido? Diminua <b>5 pontos</b> em tudo. Ficou pesado? Aumente <b>5 pontos</b>. Teste no treino antes de jogar ranqueada. A sensi já foi combinada com o botão, a DPI e a resolução que você escolheu."+(dpiOn&&!resOn?" Você usou DPI sem resolução, então a sensi foi ajustada só pela DPI.":"")+(marca==="Apple (iPhone)"&&dpiOn?" iPhone normalmente não permite mudar a DPI, então use esse valor só se o seu aparelho permitir.":"")+(resOn&&st.rmodo===1?" A resolução automática é uma sugestão pelo nível do aparelho. Nunca use resolução maior que a original da tela.":"");
+  $("out").className="card";
+  $("out").scrollIntoView({behavior:"smooth"});
+};
+</script>
+<script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})})}</script>
+<button id="instalar" style="display:none;position:fixed;left:16px;right:16px;bottom:calc(84px + env(safe-area-inset-bottom,0px));z-index:60;padding:15px;font:700 20px 'Barlow Condensed','Arial Narrow',system-ui,sans-serif;color:#fff;border:0;border-radius:12px;background:linear-gradient(135deg,#ff2d75,#ff8a00);box-shadow:0 8px 24px rgba(255,45,117,.5);cursor:pointer">📲 INSTALAR APP</button>
+<script>
+(function(){var dp=null,ib=document.getElementById("instalar");
+window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();dp=e;ib.style.display="block"});
+ib.onclick=function(){if(!dp)return;dp.prompt();dp.userChoice.then(function(){dp=null;ib.style.display="none"})};
+window.addEventListener("appinstalled",function(){ib.style.display="none"});})();
+</script>
+</body>
+</html>
